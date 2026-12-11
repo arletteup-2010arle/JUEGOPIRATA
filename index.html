@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082f3a">
+  <meta name="description" content="Explora 40 islas, resuelve sus laberintos y encuentra el gran tesoro pirata.">
+  <title>La búsqueda del tesoro pirata</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="La búsqueda del tesoro pirata, inicio">
+        <span class="brand-mark">☠</span><span>LA BÚSQUEDA <small>DEL TESORO PIRATA</small></span>
+      </a>
+      <button class="sound-button" id="sound-button" aria-label="Activar música" title="Activar o pausar música">♫ <span>MÚSICA</span></button>
+    </header>
+
+    <section class="screen home-screen" id="home-screen">
+      <div class="home-art" aria-hidden="true">
+        <span class="sun">☀</span><span class="bird bird-one">⌁</span><span class="bird bird-two">⌁</span>
+        <span class="palm palm-left">🌴</span><span class="island">🏝️</span><span class="ship">⛵</span>
+        <span class="palm palm-right">🌴</span><span class="treasure-art">💎</span>
+      </div>
+      <div class="home-copy">
+        <p class="eyebrow">⚓ TU LEYENDA COMIENZA AQUÍ ⚓</p>
+        <h1>La búsqueda del<br><span>tesoro pirata</span></h1>
+        <p class="intro">Cuarenta islas. Secretos olvidados. Un tesoro que espera al final del mapa.</p>
+        <div class="home-actions">
+          <button class="button button-gold" id="start-button">ZARPAR <span>→</span></button>
+          <button class="button button-quiet" id="continue-button">CONTINUAR</button>
+        </div>
+        <div class="home-stats"><span>🗺️ <b>40</b> islas por explorar</span><span>💰 <b id="home-coins">0</b> monedas encontradas</span></div>
+      </div>
+      <div class="wave wave-one"></div><div class="wave wave-two"></div>
+    </section>
+
+    <section class="screen level-screen hidden" id="level-screen">
+      <div class="section-heading">
+        <div><p class="eyebrow">ELIGE TU DESTINO</p><h2>Mapa del archipiélago</h2><p class="muted">Encuentra el tesoro para desbloquear la siguiente isla.</p></div>
+        <button class="button button-quiet back-button" data-screen="home">← INICIO</button>
+      </div>
+      <div class="progress-card">
+        <span class="progress-icon">🧭</span>
+        <div class="progress-copy"><strong id="progress-label">Tu expedición</strong><span id="progress-detail">0 de 40 tesoros encontrados</span></div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <strong class="progress-percent" id="progress-percent">0%</strong>
+      </div>
+      <div class="level-grid" id="level-grid" aria-label="Niveles"></div>
+    </section>
+
+    <section class="screen game-screen hidden" id="game-screen">
+      <div class="game-top">
+        <button class="icon-button" id="map-back-button" title="Volver al mapa" aria-label="Volver al mapa">←</button>
+        <div class="level-title"><span class="level-kicker" id="level-island">ISLA TROPICAL</span><strong id="level-name">Isla Brisa Dorada</strong></div>
+        <div class="level-number" id="level-number">01 <small>/ 40</small></div>
+      </div>
+      <div class="game-layout">
+        <div class="board-wrap">
+          <div class="board-frame">
+            <canvas id="game-canvas" width="756" height="540" aria-label="Laberinto de la isla"></canvas>
+            <div class="toast hidden" id="toast" role="status"></div>
+            <div class="level-banner hidden" id="level-banner"></div>
+          </div>
+          <div class="board-footer">
+            <div class="objective"><span>🎯</span><div><small>OBJETIVO</small><strong id="objective-text">Encuentra el cofre del tesoro</strong></div></div>
+            <span class="keyboard-hint">MOVER <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span class="hint-divider">·</span> SECRETO <kbd>E</kbd></span>
+          </div>
+        </div>
+        <aside class="sidebar">
+          <div class="side-card explorer-card">
+            <div class="side-card-heading"><span>☠</span><span>EL CAPITÁN</span></div>
+            <div class="captain-row"><span class="captain-avatar">🏴‍☠️</span><div><strong>Capitán Barbanegra</strong><small>Explorador de los siete mares</small></div></div>
+            <div class="stat-row"><span>Progreso</span><strong id="side-progress">0 / 40</strong></div>
+            <div class="small-progress"><span id="side-progress-bar"></span></div>
+          </div>
+          <div class="side-card supplies-card">
+            <div class="side-card-heading"><span>🎒</span><span>BOTÍN DE AVENTURA</span></div>
+            <div class="loot-row"><span>🪙 <span>Monedas</span></span><strong id="coin-count">0</strong></div>
+            <div class="loot-row"><span>💎 <span>Diamantes</span></span><strong id="gem-count">0</strong></div>
+            <div class="loot-row"><span>🗝️ <span>Llave</span></span><strong id="key-status">No encontrada</strong></div>
+            <div class="loot-row" id="lantern-row"><span>🏮 <span>Linterna</span></span><strong id="lantern-status">No encontrada</strong></div>
+          </div>
+          <div class="side-card map-card">
+            <div class="side-card-heading"><span>🗺️</span><span>MAPA DE LA ISLA</span><span class="map-live">EN VIVO</span></div>
+            <canvas id="map-canvas" width="168" height="120" aria-label="Minimapa"></canvas>
+            <p>Explora para revelar nuevos caminos.</p>
+          </div>
+          <div class="side-card tip-card"><span>📜</span><p id="tip-text">Cada isla esconde un camino secreto. Busca entre las paredes.</p></div>
+          <button class="button button-quiet map-levels-button" id="map-levels-button">VER TODAS LAS ISLAS</button>
+        </aside>
+      </div>
+      <div class="mobile-controls" aria-label="Controles de movimiento">
+        <button class="control-spacer" aria-hidden="true" tabindex="-1"></button>
+        <button data-move="up" aria-label="Arriba">↑</button>
+        <button class="control-spacer" aria-hidden="true" tabindex="-1"></button>
+        <button data-move="left" aria-label="Izquierda">←</button>
+        <button data-move="down" aria-label="Abajo">↓</button>
+        <button data-move="right" aria-label="Derecha">→</button>
+        <button class="secret-control" id="secret-button">🔍 SECRETO</button>
+      </div>
+    </section>
+
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+      <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-art" id="modal-art">🏴‍☠️</div>
+        <p class="eyebrow" id="modal-eyebrow">¡TESORO ENCONTRADO!</p>
+        <h2 id="modal-title">¡Una aventura legendaria!</h2>
+        <p class="modal-copy" id="modal-copy"></p>
+        <div class="modal-reward" id="modal-reward"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </section>
+    </div>
+    <footer class="footer"><span>☠</span> HECHO PARA VALIENTES NAVEGANTES <span>☠</span></footer>
+  </main>
+</body>
+</html>
